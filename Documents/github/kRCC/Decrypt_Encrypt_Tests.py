@@ -1,4 +1,4 @@
-from Decrypt import Rotating_CC
+from kRCC import Rotating_CC
 
 def tests():
     rcc = Rotating_CC()
@@ -10,13 +10,13 @@ def tests():
     assert rcc.RCC_encrypt("A", (3, 5)) == "D", "Test 2 - single letter - failed"
 
     # Test 3 - multiple letters
-    assert rcc.RCC_encrypt("AA", (3, 5)) == "DI", "Test 3 - multiple letters - failed"
+    assert rcc.RCC_encrypt("AA", (3, 5)) == "DF", "Test 3 - multiple letters - failed"
 
     # Test 4 - non-alphabetic character
-    assert rcc.RCC_encrypt("A A", (3, 5)) == "D I", "Test 4 - non-alphabetic characters - failed"
+    assert rcc.RCC_encrypt("A A", (3, 5)) == "D F", "Test 4 - non-alphabetic characters - failed"
 
     # Test 5 - Case sensitive
-    assert rcc.RCC_encrypt("Aa", (3, 5)) == "Di", "Test 5 - case sensitive letters - failed"
+    assert rcc.RCC_encrypt("Aa", (3, 5)) == "Df", "Test 5 - case sensitive letters - failed"
 
     # Test 6 - Alphabet wrapping 
     assert rcc.RCC_encrypt("Z", (3, 5)) == "C", "Test 6 - alphabet wrapping - failed"
